@@ -508,3 +508,47 @@ strong { color: var(--text); font-weight: 600; }
   .brand img { width: 42px; height: 42px; }
   .brand__name { font-size: .74rem; }
 }
+
+
+/* ---------- Ajustements de l'accueil : logo dégagé et bande décorative retirée ---------- */
+.home-page .pagne { display: none; }
+.home-page .hero__ornament {
+  width: min(32vw, 420px);
+  right: max(1.5vw, calc((100vw - var(--max)) / 2));
+  opacity: .78;
+}
+.home-page .hero__in {
+  position: relative;
+  z-index: 1;
+  width: min(var(--max), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.home-page .hero__title,
+.home-page .hero__lead,
+.home-page .hero__eyebrow,
+.home-page .hero__actions { max-width: min(56%, 610px); }
+.home-page .hero__lead { max-width: min(52%, 570px); }
+
+@media (max-width: 900px) {
+  .home-page .hero__ornament {
+    width: 38vw;
+    right: 1%;
+    opacity: .3;
+  }
+  .home-page .hero__title,
+  .home-page .hero__lead,
+  .home-page .hero__eyebrow,
+  .home-page .hero__actions { max-width: 62%; }
+}
+@media (max-width: 760px) {
+  .home-page .hero__ornament {
+    width: 58vw;
+    right: -18%;
+    top: 28%;
+    opacity: .16;
+  }
+  .home-page .hero__title,
+  .home-page .hero__lead,
+  .home-page .hero__eyebrow,
+  .home-page .hero__actions { max-width: 100%; }
+}
