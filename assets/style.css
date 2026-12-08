@@ -711,7 +711,7 @@ strong { color: var(--text); font-weight: 600; }
 }
 .phero .report-kicker { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.4); }
 .report {
-  width: min(100% - 48px, 1040px);
+  width: min(100% - 48px, 790px);
   margin-inline: auto;
   padding-block: clamp(52px, 7vw, 94px) clamp(36px, 5vw, 68px);
 }
@@ -740,7 +740,9 @@ strong { color: var(--text); font-weight: 600; }
   line-height: 1.82;
 }
 .report-figure {
-  margin: clamp(24px, 4vw, 42px) 0;
+  width: 100%;
+  max-width: 790px;
+  margin: clamp(24px, 4vw, 42px) auto;
   min-width: 0;
 }
 .report-figure a { display: block; overflow: hidden; background: var(--bg2, #202124); cursor: zoom-in; }
@@ -759,7 +761,7 @@ strong { color: var(--text); font-weight: 600; }
   font-size: .82rem;
   line-height: 1.55;
 }
-.report-figure--wide { margin-inline: calc((min(100vw - 48px, 1040px) - min(100vw - 48px, 790px)) / -2); }
+.report-figure--wide { width: 100%; max-width: 790px; margin-inline: auto; }
 .report-figure--wide img { max-height: 610px; aspect-ratio: 2 / 1; }
 .report-chapter {
   display: flow-root;
@@ -775,7 +777,7 @@ strong { color: var(--text); font-weight: 600; }
 .report-figure--float {
   float: right;
   width: min(43%, 330px);
-  margin: 3px -70px 22px 34px;
+  margin: 3px 0 22px 28px;
 }
 .report-figure--float img { aspect-ratio: 4 / 5; max-height: 420px; }
 .report-gallery-pair {
@@ -857,4 +859,18 @@ strong { color: var(--text); font-weight: 600; }
   .report-statline > div { grid-template-columns: 92px minmax(0,1fr); align-items: baseline; gap: 10px; }
   .report-statline strong { font-size: 1.25rem; }
   .report-statline span { font-size: .86rem; }
+}
+
+
+/* Large standalone image blocks share the same 790px reading width as "Le tournoi". */
+.photo, .school, .gallery, .story-photo, .school-stories {
+  max-width: 790px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.photo img, .story-photo img { max-width: 100%; }
+.home-report { padding-top: clamp(48px, 6vw, 76px); }
+@media (max-width: 640px) {
+  .report { width: min(100% - 36px, 540px); }
+  .report-figure--float { margin-left: 0; }
 }
