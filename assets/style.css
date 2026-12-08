@@ -971,3 +971,42 @@ html[data-theme="light"] .donation-input { background: #fff; }
   .donation-submit { width: 100%; }
   .demo-card { align-items: flex-start; }
 }
+
+
+/* ===== Ajustements du thème clair ===== */
+/* Les bannières des pages internes conservent leurs textes blancs sur les photos. */
+html[data-theme="light"] .phero__title,
+html[data-theme="light"] .phero .report-kicker,
+html[data-theme="light"] .phero .lead,
+html[data-theme="light"] .phero__lead {
+  color: #fff !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .45);
+}
+html[data-theme="light"] .phero__bg img { opacity: .78; }
+html[data-theme="light"] .phero::before {
+  background: linear-gradient(90deg, rgba(10, 11, 13, .78) 0%, rgba(10, 11, 13, .48) 58%, rgba(10, 11, 13, .18) 100%),
+              linear-gradient(0deg, rgba(10, 11, 13, .28) 0%, transparent 55%);
+}
+/* La bannière de présentation est volontairement claire, sans bande noire. */
+html[data-theme="light"] .hero {
+  background: #f7f6f2;
+}
+html[data-theme="light"] .hero::before {
+  background: linear-gradient(90deg, rgba(247, 246, 242, .98) 0%, rgba(247, 246, 242, .88) 54%, rgba(247, 246, 242, .38) 100%);
+}
+html[data-theme="light"] .hero__title,
+html[data-theme="light"] .hero__eyebrow,
+html[data-theme="light"] .hero__lead {
+  color: #202124 !important;
+  text-shadow: none;
+}
+html[data-theme="light"] .hero .btn--ghost {
+  color: #202124;
+  border-color: rgba(25, 26, 29, .28);
+}
+html[data-theme="light"] .foot__contact a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.foot__contact { line-height: 1.65; }
