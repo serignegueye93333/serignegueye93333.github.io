@@ -25,6 +25,9 @@ python3 -m http.server 8000
 ```
 puis ouvrir http://localhost:8000
 
-## Dons par virement
 
-La page `parrainage.html` permet de choisir un montant et un projet, puis prépare une référence de virement. Le site est statique : il ne débite pas de carte bancaire et ne confirme pas automatiquement la réception d'un virement. Avant publication, renseignez l'IBAN (et éventuellement le BIC) de l'association dans `parrainage.html` et activez le bouton de copie de l'IBAN en retirant l'attribut `disabled` du bouton `data-copy-iban`.
+## Version claire et démonstration du don
+
+Le sélecteur de thème est placé sur la page d'accueil. Le choix clair/sombre est mémorisé dans le navigateur et s'applique à toutes les pages du site.
+
+Le formulaire de don actuel est un parcours de démonstration : il permet de choisir un montant et une affectation, d'afficher un récapitulatif et de simuler une confirmation. Il ne collecte aucune donnée de carte et ne réalise aucun paiement. Pour encaisser de vrais dons, il faudra connecter un prestataire de paiement (par exemple Stripe ou HelloAsso) avec un compte marchand/association et une intégration sécurisée côté serveur.

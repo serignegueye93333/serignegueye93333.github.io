@@ -6,90 +6,101 @@
 const CONTACT_EMAIL = "";
 
 (function () {
-  /* Thème clair/sombre : préférence mémorisée dans le navigateur. */
+  /* Thème global : la préférence choisie depuis l'accueil est conservée sur le site. */
   var themeButton = document.querySelector("[data-theme-toggle]");
-  var savedTheme = null;
-  try { savedTheme = localStorage.getItem("batau-theme"); } catch (e) {}
-  var initialTheme = savedTheme === "light" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", initialTheme);
-  function updateThemeButton() {
+  var theme = "dark";
+  try { theme = localStorage.getItem("batau-theme") === "light" ? "light" : "dark"; } catch (e) {}
+  document.documentElement.setAttribute("data-theme", theme);
+  function paintThemeControl() {
     if (!themeButton) return;
-    var light = document.documentElement.getAttribute("data-theme") === "light";
-    themeButton.setAttribute("aria-label", light ? "Passer au thème sombre" : "Passer au thème clair");
-    themeButton.setAttribute("title", light ? "Passer au thème sombre" : "Passer au thème clair");
-    var label = themeButton.querySelector(".theme-toggle__label");
-    var icon = themeButton.querySelector(".theme-toggle__icon");
-    if (label) label.textContent = light ? "Mode sombre" : "Mode clair";
-    if (icon) icon.textContent = light ? "☾" : "☀";
+    var isLight = document.documentElement.getAttribute("data-theme") === "light";
+    themeButton.setAttribute("aria-pressed", String(isLight));
+    var label = themeButton.querySelector("[data-theme-label]");
+    var symbol = themeButton.querySelector(".theme-toggle__symbol");
+    if (label) label.textContent = isLight ? "Version sombre" : "Version claire";
+    if (symbol) symbol.textContent = isLight ? "☾" : "☀";
   }
-  updateThemeButton();
+  paintThemeControl();
   if (themeButton) themeButton.addEventListener("click", function () {
     var next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
     try { localStorage.setItem("batau-theme", next); } catch (e) {}
-    updateThemeButton();
+    paintThemeControl();
   });
 
-  /* Préparation du don par virement. Les coordonnées restent à compléter par l'association. */
-  var amountButtons = Array.prototype.slice.call(document.querySelectorAll("[data-amount]"));
-  var customAmount = document.getElementById("donation-custom");
-  var projectSelect = document.getElementById("donation-project");
-  var total = document.getElementById("donation-total");
-  var summaryProject = document.getElementById("donation-summary-project");
-  var reference = document.getElementById("donation-reference");
-  var chosenAmount = 50;
-  function formatAmount(value) {
-    return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(value) + " €";
-  }
-  function updateDonation() {
-    if (!total || !projectSelect) return;
-    var raw = customAmount && customAmount.value !== "" ? Number(customAmount.value) : chosenAmount;
-    var valid = Number.isFinite(raw) && raw > 0;
-    total.textContent = valid ? formatAmount(raw) : "Montant à vérifier";
-    summaryProject.textContent = projectSelect.value;
-    var amountCode = valid ? String(raw).replace(",", ".").replace(".", "-") : "MONTANT-LIBRE";
-    var projectCode = projectSelect.value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, "-").replace(/^-|-$/g, "");
-    reference.textContent = "DON-BATAU-" + amountCode + "-" + projectCode;
-  }
-  amountButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      chosenAmount = Number(button.getAttribute("data-amount"));
-      if (customAmount) customAmount.value = "";
-      amountButtons.forEach(function (item) {
-        var selected = item === button;
-        item.classList.toggle("is-selected", selected);
-        item.setAttribute("aria-pressed", String(selected));
+  /* Parcours de don simulé : aucune carte ni coordonnée bancaire n'est collectée. */
+  var donationForm = document.getElementById("donation-form");
+  if (donationForm) {
+    var amount = 50;
+    var amountButtons = Array.prototype.slice.call(donationForm.querySelectorAll("[data-amount]"));
+    var custom = document.getElementById("donation-custom");
+    var project = document.getElementById("donation-project");
+    var total = document.getElementById("donation-total");
+    var checkout = document.getElementById("demo-checkout");
+    var checkoutAmount = document.getElementById("checkout-amount");
+    var checkoutProject = document.getElementById("checkout-project");
+    var success = document.getElementById("demo-success");
+    function amountValue() { return custom && custom.value.trim() !== "" ? Number(custom.value) : amount; }
+    function euro(value) { return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(value); }
+    function refreshAmount() {
+      var value = amountValue();
+      total.textContent = Number.isFinite(value) && value > 0 ? euro(value) : "Montant invalide";
+    }
+    amountButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        amount = Number(button.getAttribute("data-amount"));
+        if (custom) custom.value = "";
+        amountButtons.forEach(function (item) {
+          var active = item === button;
+          item.classList.toggle("is-selected", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        refreshAmount();
       });
-      updateDonation();
     });
-  });
-  if (customAmount) customAmount.addEventListener("input", function () {
-    amountButtons.forEach(function (item) {
-      item.classList.remove("is-selected");
-      item.setAttribute("aria-pressed", "false");
+    if (custom) custom.addEventListener("input", function () {
+      amountButtons.forEach(function (item) { item.classList.remove("is-selected"); item.setAttribute("aria-pressed", "false"); });
+      refreshAmount();
     });
-    updateDonation();
-  });
-  if (projectSelect) projectSelect.addEventListener("change", updateDonation);
-  var copyRef = document.getElementById("copy-reference");
-  if (copyRef && reference) copyRef.addEventListener("click", function () {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(reference.textContent).then(function () {
-        copyRef.textContent = "Référence copiée";
-      }).catch(function () { copyRef.textContent = "Copie indisponible"; });
-    } else {
-      copyRef.textContent = "Copie indisponible sur ce navigateur";
-    }
-  });
-  var copyIban = document.querySelector("[data-copy-iban]");
-  if (copyIban) copyIban.addEventListener("click", function () {
-    var iban = document.getElementById("donation-iban").textContent.trim();
-    if (iban && iban !== "À renseigner" && navigator.clipboard) {
-      navigator.clipboard.writeText(iban).then(function () { copyIban.textContent = "IBAN copié"; });
-    }
-  });
-  updateDonation();
-
+    donationForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var value = amountValue();
+      if (!Number.isFinite(value) || value < 1 || value > 100000) {
+        if (custom) { custom.setCustomValidity("Saisissez un montant compris entre 1 € et 100 000 €."); custom.reportValidity(); }
+        return;
+      }
+      if (custom) custom.setCustomValidity("");
+      checkoutAmount.textContent = euro(value);
+      checkoutProject.textContent = project.value;
+      donationForm.hidden = true;
+      checkout.hidden = false;
+      success.hidden = true;
+      checkout.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    document.getElementById("demo-confirm").addEventListener("click", function () {
+      success.hidden = false;
+      document.getElementById("demo-confirm").hidden = true;
+      document.getElementById("demo-back").hidden = true;
+    });
+    document.getElementById("demo-back").addEventListener("click", function () {
+      checkout.hidden = true; donationForm.hidden = false;
+      donationForm.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    document.getElementById("demo-restart").addEventListener("click", function () {
+      checkout.hidden = true; donationForm.hidden = false;
+      if (custom) custom.value = "";
+      amount = 50;
+      amountButtons.forEach(function (item) {
+        var active = item.getAttribute("data-amount") === "50";
+        item.classList.toggle("is-selected", active); item.setAttribute("aria-pressed", String(active));
+      });
+      document.getElementById("demo-confirm").hidden = false;
+      document.getElementById("demo-back").hidden = false;
+      refreshAmount();
+      donationForm.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    refreshAmount();
+  }
   /* Menu mobile accessible */
   var menuButton = document.querySelector(".menu-toggle");
   var mainNav = document.querySelector(".tabs");
