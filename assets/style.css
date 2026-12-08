@@ -481,3 +481,30 @@ strong { color: var(--text); font-weight: 600; }
   .hero__title { font-size: clamp(1.9rem, 8.4vw, 2.35rem); }
   .hero__actions .btn { padding: 11px 13px; font-size: .84rem; }
 }
+
+
+/* ---------- Ajustements de signature demandés ---------- */
+.brand { width: auto; height: auto; justify-content: flex-start; gap: 13px; }
+.brand img { display: block; width: 58px; height: 58px; object-fit: contain; }
+.brand__name { display: inline-block; color: var(--text); font: 600 1rem/1.2 var(--display); letter-spacing: -.025em; white-space: nowrap; text-transform: none; padding: 0; }
+.brand__name::after { display: none; }
+.hero__ornament { width: min(42vw, 560px); aspect-ratio: 1; }
+.hero__logo { display: block; width: 100%; height: 100%; object-fit: contain; opacity: .9; filter: drop-shadow(0 18px 42px rgba(238,59,66,.12)); }
+.hero__in { padding-block: clamp(64px, 9vh, 104px) clamp(24px, 3.5vh, 42px); }
+@media (max-width: 900px) {
+  .brand img { width: 52px; height: 52px; }
+  .brand__name { font-size: .92rem; }
+  .hero__ornament { width: 48vw; right: -7%; opacity: .32; }
+}
+@media (max-width: 760px) {
+  .brand { width: auto; height: auto; gap: 9px; }
+  .brand img { width: 48px; height: 48px; }
+  .brand__name { font-size: .82rem; letter-spacing: -.035em; }
+  .hero { min-height: calc(100svh - 66px); justify-content: center; }
+  .hero__in { padding-top: 44px; padding-bottom: 26px; }
+  .hero__ornament { width: 58vw; right: -20%; top: 29%; opacity: .19; }
+}
+@media (max-width: 380px) {
+  .brand img { width: 42px; height: 42px; }
+  .brand__name { font-size: .74rem; }
+}
