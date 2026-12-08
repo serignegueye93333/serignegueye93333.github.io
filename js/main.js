@@ -20,4 +20,10 @@ lb.addEventListener('click',function(){lb.classList.remove('on')});addEventListe
 document.addEventListener('click',function(e){var a=e.target.closest('a[href$=".html"]');if(a&&!a.target&&!e.metaKey&&!e.ctrlKey){e.preventDefault();document.body.classList.add('out');setTimeout(function(){location.href=a.href},320)}});
 addEventListener('pageshow',function(){document.body.classList.remove('out')});
 var f=$('#f');if(f)f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);location.href='mailto:bassdu28@gmail.com?subject='+encodeURIComponent('Parrainage Batau')+'&body='+encodeURIComponent('Bonjour,\n\nJe souhaite parrainer : '+d.get('c')+'\n\n'+d.get('m')+'\n\n'+d.get('n')+' ('+d.get('e')+')')});
+$$('video[data-pro]').forEach(function(v){var p=v.parentNode,d=document.createElement('div');d.className='vc';
+ var s=document.createElement('button');s.type='button';s.textContent='Activer le son';
+ s.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}s.textContent=v.muted?'Activer le son':'Couper le son'});
+ var f=document.createElement('button');f.type='button';f.textContent='Plein écran';
+ f.addEventListener('click',function(){var r=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(r)r.call(v)});
+ d.appendChild(s);d.appendChild(f);p.appendChild(d)});
 })();
