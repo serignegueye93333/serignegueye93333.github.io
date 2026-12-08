@@ -1010,3 +1010,79 @@ html[data-theme="light"] .foot__contact a {
   text-underline-offset: 3px;
 }
 .foot__contact { line-height: 1.65; }
+
+
+/* ===== Finitions du thème clair : projets, navigation mobile et contact ===== */
+/* Dans les vignettes de projets, tous les textes restent blancs sur les photos. */
+html[data-theme="light"] .home-page .tile,
+html[data-theme="light"] .home-page .tile h3,
+html[data-theme="light"] .home-page .tile p,
+html[data-theme="light"] .home-page .tile__go {
+  color: #fff !important;
+}
+html[data-theme="light"] .home-page .tile p { color: rgba(255,255,255,.92) !important; }
+html[data-theme="light"] .home-page .tile__go { border-color: #ee3b42; }
+html[data-theme="light"] .home-page .tile img { opacity: .76; }
+html[data-theme="light"] .home-page .tile::after {
+  background: linear-gradient(0deg, rgba(8,9,11,.94) 0%, rgba(8,9,11,.58) 58%, rgba(8,9,11,.28) 100%);
+}
+
+/* Menu mobile clair : bouton blanc et liens noirs dans un panneau blanc. */
+@media (max-width: 760px) {
+  html[data-theme="light"] .menu-toggle {
+    background: #fff;
+    border-color: rgba(25,26,29,.22);
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  }
+  html[data-theme="light"] .menu-toggle span { background: #202124; }
+  html[data-theme="light"] .tabs {
+    background: rgba(255,255,255,.99);
+    border-bottom: 1px solid rgba(25,26,29,.14);
+    box-shadow: 0 18px 32px rgba(0,0,0,.14);
+  }
+  html[data-theme="light"] .tabs a,
+  html[data-theme="light"] .tabs a[aria-current="page"] { color: #202124; }
+  html[data-theme="light"] .tabs .tabs__cta { color: #202124; }
+  html[data-theme="light"] .tabs .tabs__cta:hover,
+  html[data-theme="light"] .tabs .tabs__cta[aria-current="page"] { color: #fff; }
+}
+
+/* Contact président sur l'accueil : discret, lisible et intégré au rythme de page. */
+.home-contact {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+  margin-block: 0 clamp(30px, 4vw, 52px);
+  padding: 16px 20px;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: .88rem;
+}
+.home-contact__label {
+  color: var(--text);
+  font-weight: 650;
+}
+.home-contact__name { color: var(--muted); }
+.home-contact a {
+  color: var(--text);
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.home-contact a:hover { color: var(--red); text-decoration: underline; }
+html[data-theme="light"] .home-contact { border-color: rgba(25,26,29,.12); }
+html[data-theme="light"] .home-contact__label,
+html[data-theme="light"] .home-contact a { color: #303136; }
+
+@media (max-width: 600px) {
+  .home-contact { gap: 5px 12px; padding: 13px 10px; font-size: .82rem; }
+  .home-contact__label { flex-basis: 100%; text-align: center; }
+}
+
+html[data-theme="light"] .phero__bg img { opacity: .62 !important; }
+html[data-theme="light"] .phero::before {
+  background: linear-gradient(90deg, rgba(5,6,8,.84) 0%, rgba(5,6,8,.68) 58%, rgba(5,6,8,.42) 100%),
+              linear-gradient(0deg, rgba(5,6,8,.38) 0%, rgba(5,6,8,.08) 72%);
+}
