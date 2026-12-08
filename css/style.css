@@ -131,3 +131,7 @@ video:fullscreen{object-fit:contain!important;background:#000}
 @keyframes drift{to{transform:scale(1.06) translateX(-1.5%)}}
 .hero.home .big-logo{display:block;width:clamp(200px,28vw,430px);filter:drop-shadow(0 6px 22px #000a) saturate(1.15) brightness(1.1)}
 @media(max-width:700px){.hero.home .big-logo{width:170px;top:100px}}
+.hero.home::before{background:linear-gradient(180deg,#0b0b0c73 0,#0b0b0c1a 32%,#0b0b0cb8 84%,var(--bg) 100%),linear-gradient(90deg,#0b0b0c59,transparent 60%)}
+.hero.home .bg img{animation:z 2.4s cubic-bezier(.2,.7,.2,1) both}
+.hero.home .big-logo{animation:none;opacity:1;filter:none;transition:none;width:clamp(250px,31vw,480px);transform:translateY(-50%);top:50%;right:clamp(1.5rem,7vw,7rem)}
+@media(max-width:700px){.hero.home .big-logo{width:190px;top:96px;right:1rem;transform:none}}
