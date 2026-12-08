@@ -24,3 +24,7 @@ Pour un nom de domaine à vous, ajoutez-le dans **Settings > Pages > Custom doma
 python3 -m http.server 8000
 ```
 puis ouvrir http://localhost:8000
+
+## Dons par virement
+
+La page `parrainage.html` permet de choisir un montant et un projet, puis prépare une référence de virement. Le site est statique : il ne débite pas de carte bancaire et ne confirme pas automatiquement la réception d'un virement. Avant publication, renseignez l'IBAN (et éventuellement le BIC) de l'association dans `parrainage.html` et activez le bouton de copie de l'IBAN en retirant l'attribut `disabled` du bouton `data-copy-iban`.
