@@ -974,19 +974,6 @@ html[data-theme="light"] .donation-input { background: #fff; }
 
 
 /* ===== Ajustements du thème clair ===== */
-/* Les bannières des pages internes conservent leurs textes blancs sur les photos. */
-html[data-theme="light"] .phero__title,
-html[data-theme="light"] .phero .report-kicker,
-html[data-theme="light"] .phero .lead,
-html[data-theme="light"] .phero__lead {
-  color: #fff !important;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, .45);
-}
-html[data-theme="light"] .phero__bg img { opacity: .78; }
-html[data-theme="light"] .phero::before {
-  background: linear-gradient(90deg, rgba(10, 11, 13, .78) 0%, rgba(10, 11, 13, .48) 58%, rgba(10, 11, 13, .18) 100%),
-              linear-gradient(0deg, rgba(10, 11, 13, .28) 0%, transparent 55%);
-}
 /* La bannière de présentation est volontairement claire, sans bande noire. */
 html[data-theme="light"] .hero {
   background: #f7f6f2;
@@ -1081,8 +1068,19 @@ html[data-theme="light"] .home-contact a { color: #303136; }
   .home-contact__label { flex-basis: 100%; text-align: center; }
 }
 
-html[data-theme="light"] .phero__bg img { opacity: .62 !important; }
+/* Bannières des pages internes en version claire : textes noirs sur voile clair. */
+html[data-theme="light"] .phero__title,
+html[data-theme="light"] .phero .report-kicker,
+html[data-theme="light"] .phero__lead {
+  color: #0b0b0c !important;
+  text-shadow: 0 0 14px rgba(255,255,255,.9);
+}
+html[data-theme="light"] .phero__bg img { opacity: .8; }
 html[data-theme="light"] .phero::before {
-  background: linear-gradient(90deg, rgba(5,6,8,.84) 0%, rgba(5,6,8,.68) 58%, rgba(5,6,8,.42) 100%),
-              linear-gradient(0deg, rgba(5,6,8,.38) 0%, rgba(5,6,8,.08) 72%);
+  opacity: 1;
+  background: linear-gradient(90deg, rgba(247,246,242,.92) 0%, rgba(247,246,242,.8) 55%, rgba(247,246,242,.35) 100%);
+}
+@media (max-width: 760px) {
+  /* Sur téléphone le texte couvre toute la largeur : voile uniforme. */
+  html[data-theme="light"] .phero::before { background: rgba(247,246,242,.76); }
 }
