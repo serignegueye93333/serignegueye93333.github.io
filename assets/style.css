@@ -552,3 +552,42 @@ strong { color: var(--text); font-weight: 600; }
   .home-page .hero__eyebrow,
   .home-page .hero__actions { max-width: 100%; }
 }
+
+/* ---------- Accueil : texte plus large et typographie légèrement réduite ---------- */
+.home-page .hero__title,
+.home-page .hero__lead,
+.home-page .hero__eyebrow,
+.home-page .hero__actions {
+  max-width: min(64%, 700px);
+}
+.home-page .hero__title {
+  font-size: clamp(2.05rem, 4.35vw, 3.95rem);
+  line-height: 1.1;
+}
+.home-page .hero__lead {
+  max-width: min(62%, 660px);
+  font-size: 1.06rem;
+  line-height: 1.48;
+}
+.home-page .hero__ornament {
+  width: min(29vw, 380px);
+}
+@media (max-width: 900px) {
+  .home-page .hero__title,
+  .home-page .hero__lead,
+  .home-page .hero__eyebrow,
+  .home-page .hero__actions { max-width: 68%; }
+  .home-page .hero__lead { max-width: 66%; }
+  .home-page .hero__ornament { width: 34vw; }
+}
+@media (max-width: 760px) {
+  .home-page .hero__title {
+    max-width: 100%;
+    font-size: clamp(1.85rem, 7.8vw, 2.45rem);
+  }
+  .home-page .hero__lead {
+    max-width: 100%;
+    font-size: .96rem;
+    line-height: 1.45;
+  }
+}
