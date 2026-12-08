@@ -124,3 +124,10 @@ footer .w{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-conten
 .vc button{background:#0b0b0cd0;color:var(--ink);border:1px solid #ffffff45;padding:.45rem .9rem;font:500 .85rem var(--sans);cursor:pointer;backdrop-filter:blur(6px);transition:.3s}.vc button:hover{background:var(--red);border-color:var(--red)}
 video:fullscreen{object-fit:contain!important;background:#000}
 @media(max-width:700px){.outline{top:30vh}}
+
+.hero.home{background:var(--bg)}
+.hero.home::before{background:linear-gradient(180deg,#0b0b0c99 0,#0b0b0c4d 38%,#0b0b0cd9 78%,var(--bg) 100%),linear-gradient(90deg,#0b0b0c80,transparent 65%)}
+.hero.home .bg img{animation:z 3s cubic-bezier(.2,.7,.2,1) both,drift 30s ease-in-out 3s infinite alternate}
+@keyframes drift{to{transform:scale(1.06) translateX(-1.5%)}}
+.hero.home .big-logo{display:block;width:clamp(200px,28vw,430px);filter:drop-shadow(0 6px 22px #000a) saturate(1.15) brightness(1.1)}
+@media(max-width:700px){.hero.home .big-logo{width:170px;top:100px}}
