@@ -6,6 +6,29 @@
 const CONTACT_EMAIL = "";
 
 (function () {
+  /* Menu mobile accessible */
+  var menuButton = document.querySelector(".menu-toggle");
+  var mainNav = document.querySelector(".tabs");
+  if (menuButton && mainNav) {
+    function closeMenu() {
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Ouvrir le menu");
+      mainNav.classList.remove("is-open");
+    }
+    menuButton.addEventListener("click", function () {
+      var opening = menuButton.getAttribute("aria-expanded") !== "true";
+      menuButton.setAttribute("aria-expanded", String(opening));
+      menuButton.setAttribute("aria-label", opening ? "Fermer le menu" : "Ouvrir le menu");
+      mainNav.classList.toggle("is-open", opening);
+    });
+    mainNav.querySelectorAll("a").forEach(function (link) { link.addEventListener("click", closeMenu); });
+    document.addEventListener("keydown", function (event) { if (event.key === "Escape") closeMenu(); });
+    document.addEventListener("click", function (event) {
+      if (!mainNav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+    });
+    window.addEventListener("resize", function () { if (window.innerWidth > 760) closeMenu(); });
+  }
+
   /* 1. Boutons de contact */
   if (CONTACT_EMAIL) {
     document.querySelectorAll("[data-contact]").forEach(function (el) { el.hidden = false; });
