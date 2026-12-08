@@ -591,3 +591,82 @@ strong { color: var(--text); font-weight: 600; }
     line-height: 1.45;
   }
 }
+
+
+/* ---------- Finition générale : photos plus visibles, sans bandes décoratives ---------- */
+.pagne { display: none !important; }
+.hero::after, .phero::after { display: none !important; }
+.phero { min-height: clamp(300px, 34vw, 440px); border-bottom: 0; }
+.phero__bg img { opacity: .88; filter: brightness(1.08) saturate(1.06); }
+.phero::before {
+  background:
+    linear-gradient(90deg, rgba(13,14,16,.72) 0%, rgba(13,14,16,.48) 48%, rgba(13,14,16,.16) 100%),
+    linear-gradient(0deg, rgba(13,14,16,.42) 0%, transparent 58%);
+}
+.phero__in { padding-block: clamp(76px, 10vw, 126px) clamp(38px, 5vw, 60px); }
+
+/* ---------- Accueil mobile : logo visible, placé sous le texte ---------- */
+@media (max-width: 760px) {
+  :root { --gutter: 22px; --space: clamp(48px, 11vw, 76px); }
+  body { font-size: 1rem; line-height: 1.62; }
+  .home-page .hero {
+    min-height: 0;
+    height: auto;
+    justify-content: flex-start;
+    padding-top: 12px;
+  }
+  .home-page .hero__in {
+    order: 1;
+    padding-top: 24px;
+    padding-bottom: 8px;
+  }
+  .home-page .hero__ornament {
+    position: relative;
+    order: 2;
+    top: auto;
+    right: auto;
+    translate: none;
+    align-self: center;
+    width: clamp(158px, 43vw, 218px);
+    max-width: 58%;
+    margin: 2px auto 26px;
+    opacity: .92;
+  }
+  .home-page .hero__logo {
+    width: 100%; height: auto; object-fit: contain;
+    filter: drop-shadow(0 10px 24px rgba(238,59,66,.16));
+  }
+  .home-page .hero__title { max-width: 100%; font-size: clamp(1.85rem, 7.6vw, 2.45rem); line-height: 1.12; }
+  .home-page .hero__lead { max-width: 100%; font-size: .98rem; line-height: 1.52; }
+  .home-page .hero__eyebrow { max-width: 100%; line-height: 1.45; }
+  .home-page .hero__actions { max-width: 100%; margin-top: 19px; }
+  .phero { min-height: 280px; }
+  .phero__bg img { opacity: .92; }
+  .phero::before {
+    background: linear-gradient(90deg, rgba(13,14,16,.66) 0%, rgba(13,14,16,.40) 100%),
+                linear-gradient(0deg, rgba(13,14,16,.34), transparent 70%);
+  }
+  .phero__in { padding-block: 70px 34px; }
+  .phero__title { max-width: 17ch; font-size: clamp(2rem, 8vw, 2.8rem); }
+  .phero__lead { max-width: 52ch; margin-top: 14px; font-size: 1.08rem; line-height: 1.45; }
+  .section { padding-block: var(--space); }
+  .split { grid-template-columns: 1fr; gap: 18px; }
+  .split__title { position: static; }
+  .split__body { max-width: none; }
+  .cols4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
+  .school { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .school figure:first-child { grid-column: 1 / -1; }
+  .works { grid-template-columns: 1fr; gap: 12px; }
+  .tiles { gap: 12px; }
+  .tile, .tile--big { min-height: 260px; }
+  .gallery { gap: 10px; }
+  .foot { padding-block: 36px 24px; }
+}
+@media (max-width: 420px) {
+  :root { --gutter: 18px; }
+  .home-page .hero__ornament { width: clamp(150px, 46vw, 180px); margin-bottom: 22px; }
+  .cols4 { grid-template-columns: 1fr; gap: 18px; }
+  .phero { min-height: 260px; }
+  .phero__in { padding-top: 62px; }
+  .tile, .tile--big { min-height: 230px; }
+}
