@@ -1,33 +1,17 @@
-# Site de l'association Batau Calequisse Ascendance
+# Site Association Batau Calequisse Ascendance
 
-Site statique (HTML, CSS, un peu de JavaScript). Aucune installation ni compilation : les fichiers se publient tels quels.
+Site statique (HTML, CSS, JS) : un fichier par page. Publier sur GitHub Pages : déposer tout le contenu à la racine du dépôt (index.html à la racine), puis Settings > Pages > branche main, dossier / (root).
 
-## Publier sur GitHub Pages
+## Mettre à jour les chiffres (cagnottes et bilans)
+Tout se fait dans UN seul fichier : `js/data.js`. Il suffit de le modifier sur GitHub (icône crayon), puis de valider (Commit changes).
 
-1. Créez un dépôt GitHub (par exemple `batau`) et envoyez-y le contenu de ce dossier (le fichier `index.html` doit être à la racine).
-2. Dans le dépôt : **Settings > Pages**.
-3. Source : **Deploy from a branch**, branche `main`, dossier `/ (root)`, puis **Save**.
-4. Le site est en ligne au bout d'une minute à `https://VOTRE-NOM.github.io/batau/`.
+- Barre de cagnotte : renseigner `c` (montant récolté, en euros) dans la cagnotte voulue. La barre, le reste à trouver et le pourcentage s'affichent seuls. Tant que `c` vaut `null`, seul l'objectif est affiché.
+- Objectifs : `o` (montant visé). Pour la santé et le sport, mettre un montant dans `o` quand les membres ont voté l'objectif de l'année ou du tournoi.
+- Bilan d'une action (page « Vos dons en action ») : renseigner `d` (date), `camp` (campagne), `c` (récolté), `b` (budget utilisé), `usage` (liste de textes), `res` (résultat). Ce qui est vide n'est pas affiché.
+- Statut : `s` vaut "termine", "encours" ou "avenir".
+- Photos après travaux : ajouter les images dans `assets/img/` puis écrire leur nom (sans .jpg) dans `apres`, ex. `apres:["toit-apres"]`.
+- `maj` : date de dernière mise à jour, affichée sur le site (ex. "12 janvier 2027").
+- `lienDon` : si l'association ouvre une page de don en ligne (HelloAsso, Leetchi...), coller le lien ici : tous les boutons « Faire un don » y mèneront.
+- `recuFiscal` : texte à afficher sur le reçu fiscal.
 
-Pour un nom de domaine à vous, ajoutez-le dans **Settings > Pages > Custom domain**.
-
-## Modifier le contenu
-
-- **Pages** : `index.html` (Présentation), `sport.html`, `sante.html`, `ecole.html`, `membres.html`, `parrainage.html`. Ce sont de simples fichiers texte, à ouvrir avec n'importe quel éditeur.
-- **Couleurs et polices** : début de `assets/style.css` (variables `--red`, `--ink`, etc.).
-- **Photos** : dossier `assets/img/` (format WebP, 1400 px de large suffisent).
-- **Adresse e-mail de contact** : première ligne de `assets/site.js` (`CONTACT_EMAIL`). Tant qu'elle est vide, les boutons « Devenir parrain », « Rejoindre l'association », etc. restent masqués.
-
-## Tester en local
-
-```
-python3 -m http.server 8000
-```
-puis ouvrir http://localhost:8000
-
-
-## Version claire et démonstration du don
-
-Le sélecteur de thème est placé sur la page d'accueil. Le choix clair/sombre est mémorisé dans le navigateur et s'applique à toutes les pages du site.
-
-Le formulaire de don actuel est un parcours de démonstration : il permet de choisir un montant et une affectation, d'afficher un récapitulatif et de simuler une confirmation. Il ne collecte aucune donnée de carte et ne réalise aucun paiement. Pour encaisser de vrais dons, il faudra connecter un prestataire de paiement (par exemple Stripe ou HelloAsso) avec un compte marchand/association et une intégration sécurisée côté serveur.
+Penser à mettre les chiffres à jour régulièrement : une barre qui ne bouge jamais donne l'impression que rien n'avance.

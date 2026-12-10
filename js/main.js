@@ -19,7 +19,7 @@ $$('.gal img').forEach(function(i){i.addEventListener('click',function(){$('img'
 lb.addEventListener('click',function(){lb.classList.remove('on')});addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
 document.addEventListener('click',function(e){var a=e.target.closest('a[href$=".html"]');if(a&&!a.target&&!e.metaKey&&!e.ctrlKey){e.preventDefault();document.body.classList.add('out');setTimeout(function(){location.href=a.href},320)}});
 addEventListener('pageshow',function(){document.body.classList.remove('out')});
-var f=$('#f');if(f)f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);location.href='mailto:bassdu28@gmail.com?subject='+encodeURIComponent('Parrainage Batau')+'&body='+encodeURIComponent('Bonjour,\n\nJe souhaite parrainer : '+d.get('c')+'\n\n'+d.get('m')+'\n\n'+d.get('n')+' ('+d.get('e')+')')});
+var f=$('#f');if(f)f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);location.href='mailto:bassdu28@gmail.com?subject='+encodeURIComponent('Don Batau')+'&body='+encodeURIComponent('Bonjour,\n\nJe souhaite faire un don'+(d.get('a')?' de '+d.get('a')+' €':'')+' pour : '+d.get('c')+'\n\n'+d.get('m')+'\n\n'+d.get('n')+' ('+d.get('e')+')')});
 $$('video[data-pro]').forEach(function(v){var p=v.parentNode,d=document.createElement('div');d.className='vc';
  var s=document.createElement('button');s.type='button';s.textContent='Activer le son';
  s.addEventListener('click',function(){v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play()}s.textContent=v.muted?'Activer le son':'Couper le son'});
