@@ -28,12 +28,17 @@
       return '<article class="action"><p class="action__statut">' + a.statut + '</p><h2>' + a.titre + '</h2><p>' + a.fait + '</p>' +
         '<div class="action__photos">' + photos + '</div><dl>' +
         [["Quand", txt(a.quand)], ["Somme récoltée", num(a.recolte) ? eur(a.recolte) : "À compléter"], ["Campagne", txt(a.campagne)], ["Utilisation de l\u2019argent", txt(a.usage)], ["Résultat", txt(a.resultat)]]
-          .map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") + '</dl></article>';
+          .filter(function (r) { return r[1] !== "À compléter"; })
+          .map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") + '</dl>' + (a.quand && a.usage ? "" : '<p>Le détail (date, budget, résultat) sera publié prochainement.</p>') + '</article>';
     }).join("");
   }
 
   var m = document.querySelector("[data-montants]");
-  if (m) m.innerHTML = D.montants.map(function (x) { return '<li><strong>' + eur(x.somme) + '</strong><span>' + (x.achat || "Exemple d\u2019achat à venir") + '</span></li>'; }).join("");
+  if (m) {
+    var connus = D.montants.filter(function (x) { return x.achat; });
+    m.innerHTML = connus.map(function (x) { return '<li><strong>' + eur(x.somme) + '</strong><span>' + x.achat + '</span></li>'; }).join("");
+    m.hidden = m.previousElementSibling.hidden = !connus.length;
+  }
 
   var sel = document.getElementById("donation-project");
   var q = new URLSearchParams(location.search).get("projet");

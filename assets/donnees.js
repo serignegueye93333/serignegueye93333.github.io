@@ -7,10 +7,11 @@ window.BATAU = {
 
   cagnottes: {
     ecole: [
-      { titre: "Phase 1 : toiture, sols et classes", detail: "Charpente, couverture, fissures, sols, peinture, latrines et tables-bancs.", objectif: null, collecte: null },
-      { titre: "Phase 2 : électricité solaire", detail: "Panneaux, batteries et éclairage des classes.", objectif: null, collecte: null },
-      { titre: "Phase 3 : salle informatique", detail: "10 à 15 ordinateurs portables et une imprimante-scanner.", objectif: null, collecte: null },
-      { titre: "Phase 4 : salle des familles", detail: "Table, chaises et tableau pour les réunions.", objectif: null, collecte: null }
+      { titre: "Phase 1 : toiture et charpente", detail: "Matériaux et main-d’œuvre, d’après le devis établi à Bissau.", objectif: 9855, collecte: null },
+      { titre: "Phase 2 : murs, sols et classes", detail: "Maçonnerie, peinture, latrines et tables-bancs.", objectif: null, collecte: null },
+      { titre: "Phase 3 : électricité solaire", detail: "Panneau, batteries et fixations, d’après le devis du matériel.", objectif: 2920, collecte: null },
+      { titre: "Phase 4 : salle informatique", detail: "Ordinateurs, écrans et protection électrique. Budget estimatif, hors transport et douane.", objectif: 7200, collecte: null },
+      { titre: "Phase 5 : salle des familles", detail: "Table, chaises et tableau pour les réunions.", objectif: null, collecte: null }
     ],
     sante: [
       { titre: "Objectif 2027 : eau et hygiène", detail: "Accès à l'eau et produits d'hygiène. Liste des achats de l'année à préciser.", objectif: null, collecte: null }
@@ -34,10 +35,6 @@ window.BATAU = {
     { titre: "Produits d'hygiène pour le village", statut: "Terminé",
       fait: "Des produits d'hygiène et d'entretien réunis pour être distribués.",
       quand: null, recolte: null, campagne: null, usage: null, resultat: null,
-      avant: null, apres: null, photo: "assets/img/g-dons.webp" },
-    { titre: "Nouvelle toiture de l'école", statut: "À confirmer",
-      fait: "Remplacement de la toiture de l'école.",
-      quand: null, recolte: null, campagne: null, usage: null, resultat: null,
-      avant: "assets/img/ecole-facade.webp", apres: null, photo: null }
+      avant: null, apres: null, photo: "assets/img/g-dons.webp" }
   ]
 };
