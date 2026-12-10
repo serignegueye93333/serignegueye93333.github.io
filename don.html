@@ -1,19 +1,63 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0b0c">
-<title>Faire un don | Batau Calequisse Ascendance</title><meta name="description" content="Faire un don à l’association Batau pour l’école, l’eau et la santé, ou le sport à Calequisse."><meta property="og:image" content="assets/banner.png">
-<link rel="icon" href="assets/img/logo-red.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add("js")</script><link rel="stylesheet" href="css/style.css"></head><body><div id="pg"></div>
-<header class="nav"><div class="w"><a class="brand" href="index.html"><img src="assets/img/logo-red.png" alt="Logo Batau"><span>Batau Calequisse</span></a>
-<button class="burger" aria-expanded="false">Menu</button><nav aria-label="Navigation principale"><ul><li><a href="qui-sommes-nous.html">Qui sommes-nous</a></li><li class="dd"><a href="actions.html">Nos actions</a><ul class="sub"><li><a href="ecole.html">L’école</a></li><li><a href="sante.html">L’eau et la santé</a></li><li><a href="sport.html">Le sport</a></li></ul></li><li><a href="dons-en-action.html">Vos dons en action</a></li><li><a href="membres.html">Membres &amp; élus</a></li><li class="cta"><a href="don.html" aria-current="page">Faire un don</a></li></ul></nav></div></header>
-<main><section class="hero sm"><div class="bg"><img src="assets/img/k1.jpg" alt="" style="object-position:50% 40%"></div><div class="w"><hr class="rule"><h1>Faire un don</h1><p class="sb">Chaque euro compte, et vous saurez à quoi il a servi.</p></div></section>
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faire un don, Batau</title><meta name="description" content="Soutenir les actions de l'association Batau Calequisse Ascendance par un don pour l'école, l'accès à l'eau, l'hygiène et le sport."><meta name="theme-color" content="#0d0e10"><meta property="og:type" content="website"><meta property="og:title" content="Faire un don, Batau"><meta property="og:description" content="Soutenir les actions de l'association Batau Calequisse Ascendance à Calequisse, en Guinée-Bissau.">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preload" href="assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/style.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top"><div class="wrap top__in"><a class="brand" href="index.html" aria-label="Batau Calequisse, accueil"><img src="assets/img/logo-batau.png" alt="Logo AS.BA.CA"><span class="brand__name">Batau Calequisse</span></a><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation-principale"><span></span><span></span><span></span></button><nav class="tabs" id="navigation-principale" aria-label="Navigation principale"><a href="index.html">Qui sommes-nous</a><div class="sub"><button type="button" class="sub__btn" aria-expanded="false">Nos actions <span aria-hidden="true">▾</span></button><div class="sub__list"><a href="ecole.html">L’école</a><a href="sante.html">L’eau et la santé</a><a href="sport.html">Le sport</a></div></div><a href="dons-en-action.html">Vos dons en action</a><a href="membres.html">Membres &amp; élus</a><a class="tabs__cta" href="don.html" aria-current="page">Faire un don</a></nav></div></header>
+<main id="contenu">
+<section class="phero"><div class="phero__bg"><img src="assets/img/g-dons.webp" alt="Des dons et des produits rassemblés pour soutenir les actions de l'association" width="1400" height="1050"></div><div class="wrap phero__in"><p class="report-kicker">Solidarité · Engagement · Actions concrètes</p><h1 class="h-display phero__title">Faire un don</h1><p class="lead phero__lead">Chaque contribution aide l'association Batau à faire avancer des projets utiles aux habitants de Calequisse, en Guinée-Bissau.</p></div></section>
+<article class="report wrap">
+<section class="report-chapter report-chapter--last" id="faire-un-don">
+<p class="report-kicker">Don en ligne · Démonstration</p><h2>Faites un don en quelques clics</h2>
+<p>Choisissez le montant et le projet que vous souhaitez soutenir, puis testez le parcours de don.</p>
+<div class="donation-box panel">
+  <form id="donation-form" class="donation-form">
+    <fieldset class="donation-field"><legend>Choisissez votre montant</legend>
+      <div class="donation-amounts">
+        <button type="button" class="amount-choice" data-amount="10" aria-pressed="false">10 €</button>
+        <button type="button" class="amount-choice" data-amount="20" aria-pressed="false">20 €</button>
+        <button type="button" class="amount-choice is-selected" data-amount="50" aria-pressed="true">50 €</button>
+        <button type="button" class="amount-choice" data-amount="100" aria-pressed="false">100 €</button>
+      </div>
+      <label class="donation-label" for="donation-custom">Ou montant libre (€)</label>
+      <input id="donation-custom" class="donation-input" type="number" min="1" max="100000" step="0.01" placeholder="Saisir un montant">
+    </fieldset>
+    <fieldset class="donation-field"><legend>Choisissez le projet</legend>
+      <label class="donation-label" for="donation-project">Votre don sera destiné à</label>
+      <select id="donation-project" class="donation-input">
+        <option value="Soutien général">Soutien général à l'association</option>
+        <option value="L'école">L'école</option>
+        <option value="L'eau et la santé">L'eau et la santé</option>
+        <option value="Le sport">Le sport</option>
+      </select>
+    </fieldset>
+    <div class="donation-total-row"><span>Votre don</span><strong id="donation-total">50 €</strong></div>
+    <button class="btn donation-submit" id="donation-submit" type="submit">Continuer vers le paiement de démonstration</button>
+    <p class="demo-notice"><strong>Mode démonstration :</strong> ce parcours est fictif. Aucun paiement ne sera débité et aucune donnée bancaire ne sera demandée ou enregistrée.</p>
+  </form>
+  <section class="demo-checkout" id="demo-checkout" hidden aria-live="polite">
+    <p class="report-kicker">Récapitulatif</p><h3>Confirmer votre don de <span id="checkout-amount">50 €</span></h3>
+    <p>Projet choisi : <strong id="checkout-project">Soutien général</strong></p>
+    <div class="demo-card"><span class="demo-card__icon" aria-hidden="true">▣</span><div><strong>Paiement par carte bancaire</strong><small>Simulation uniquement · environnement fictif</small></div><span class="demo-chip">TEST</span></div>
+    <p class="small-note">Dans la version définitive, cette étape sera reliée à un prestataire de paiement sécurisé (par exemple Stripe ou HelloAsso). Pour l'instant, aucun argent ne circule.</p>
+    <div class="hero__actions"><button class="btn" type="button" id="demo-confirm">Confirmer le don (simulation)</button><button class="btn btn--ghost" type="button" id="demo-back">Modifier mon don</button></div>
+    <div class="demo-success" id="demo-success" hidden role="status"><strong>Merci pour votre générosité !</strong><p>Votre don de démonstration a bien été simulé. Aucun débit bancaire n'a été effectué.</p><button class="btn btn--outline" type="button" id="demo-restart">Faire un autre don</button></div>
+  </section>
+</div>
+</section>
+</article>
 
-<section class="s glow"><div class="w"><p class="lead rv">Choisissez un projet, donnez ce que vous pouvez. Nous publions ensuite le bilan dans <a class="link" href="dons-en-action.html">« Vos dons en action »</a>.</p>
-<h2 class="rv" style="margin-top:4rem">À quoi sert votre don</h2><p class="rv mute" style="margin-top:1rem">Quelques exemples, d’après nos devis (prix indicatifs). Cliquez sur un montant pour le choisir.</p>
-<div class="tr stg"><button type="button" data-amt="10"><b>10 €</b>Un sac de ciment (8,38 €) pour la maçonnerie de l’école.</button><button type="button" data-amt="20"><b>20 €</b>Une tôle de couverture en aluzinc (13,72 €) pour le nouveau toit.</button><button type="button" data-amt="40"><b>40 €</b>Un seau de peinture à l’eau (environ 37 €) pour repeindre une classe.</button><button type="button" data-amt="90"><b>90 €</b>Un panneau solaire de 500 W (environ 90 €) pour éclairer l’école.</button><button type="button" data-amt="400"><b>400 €</b>Un poste informatique complet reconditionné : unité centrale, écran, clavier et souris.</button><button type="button" data-amt="800"><b>800 €</b>Une batterie de stockage solaire (799 €) pour avoir de la lumière le soir.</button></div></div></section>
-<section class="s alt"><div class="w"><h2 class="rv">Les projets à financer</h2><div class="pots" data-pots="all"></div><p class="small" data-maj style="margin-top:1.4rem"></p></div></section>
-<section class="s"><div class="w two"><div><h2 class="rv">Faire un don</h2><p class="rv mute" style="margin-top:1.4rem">Dites-nous le montant et le projet : nous vous répondons avec les modalités de paiement.</p><p class="rv mute" data-pay></p>
-<div class="rv" style="margin-top:2rem"><details><summary>Aurai-je un reçu fiscal ?</summary><p data-recu></p></details><details><summary>Mon don ira-t-il bien au projet choisi ?</summary><p>Oui. Votre don est affecté au projet choisi, puis le bilan est publié dans « Vos dons en action ».</p></details><details><summary>Les membres donnent-ils aussi ?</summary><p>Oui. Chaque adhérent de la diaspora effectue un versement annuel : c’est notre apport personnel.</p></details></div></div>
-<form id="f" class="rv"><label>Nom<input name="n" required autocomplete="name"></label><label>E-mail<input name="e" type="email" required autocomplete="email"></label><label>Montant (en €)<input name="a" type="number" min="1" inputmode="numeric"></label><label>Projet<select name="c"></select></label><label>Message<textarea name="m" rows="3"></textarea></label><button class="btn f" type="submit">Envoyer ma demande</button></form></div></section></main>
-<footer><div class="w"><div class="lock"><img src="assets/img/logo-red.png" alt="Logo Association Batau Calequisse Ascendance"><div><b>Association Batau</b><b>Calequisse Ascendance</b><small>AS.BA.CA, Guinée-Bissau</small></div></div><span>Commune de Batau, Calequisse, Guinée-Bissau<br>bassdu28@gmail.com</span><span class="small"><a href="dons-en-action.html">Vos dons en action</a> &nbsp; <a href="don.html">Faire un don</a></span></div></footer>
-<script src="js/data.js"></script><script src="js/dons.js"></script><script src="js/main.js"></script></body></html>
+<section class="report wrap pots"><h2>À quoi sert chaque montant ?</h2><ul class="montants" data-montants></ul>
+<h2>Reçu fiscal</h2><p>Nous n’avons pas encore confirmé que l’association peut délivrer un reçu fiscal. Ne comptez pas sur une réduction d’impôt pour le moment. Pour toute question : <a href="mailto:marcelcorrea@outlook.fr">marcelcorrea@outlook.fr</a>.</p>
+<p><a href="dons-en-action.html">Voir ce que les dons ont déjà permis</a></p></section>
+<article class="report wrap"><header class="report-intro"><p class="report-kicker">Votre soutien compte</p><h2>Ensemble, faisons grandir les projets de Calequisse</h2><p class="report-deck">Un don, quel que soit son montant, est une manière concrète de prendre part à la vie du village et de soutenir les actions portées par l'association.</p><p>Batau Calequisse Ascendance agit pour améliorer les conditions de vie et renforcer les liens entre la diaspora et le village. Les contributions permettent de soutenir les initiatives collectives et de faire progresser les projets dans la durée.</p></header>
+<figure class="report-figure report-figure--wide" data-gallery><a href="assets/img/g-dons.webp"><img src="assets/img/g-dons.webp" loading="lazy" width="1400" height="1050" alt="Des produits et dons réunis pour être partagés"></a><figcaption>La solidarité se traduit par des gestes concrets et des ressources mises en commun.</figcaption></figure>
+<section class="report-chapter"><p class="report-kicker">À quoi sert votre don ?</p><h2>Des besoins essentiels, des projets qui avancent</h2><p>Les dons contribuent à soutenir les différents domaines d'action de l'association :</p>
+<div class="report-work"><span class="report-work__num">01</span><div><h3>L'éducation</h3><p>Participer à l'amélioration de l'école : rénovation des salles, mobilier, accès à l'électricité et outils utiles aux apprentissages.</p><p><a href="ecole.html">Découvrir l’école</a></p></div></div>
+<div class="report-work"><span class="report-work__num">02</span><div><h3>L'eau, la santé et l'hygiène</h3><p>Soutenir les actions visant un meilleur accès à l'eau, la prévention et la disponibilité de produits essentiels pour les familles.</p><p><a href="sante.html">Découvrir l’eau et la santé</a></p></div></div>
+<div class="report-work"><span class="report-work__num">03</span><div><h3>Le sport et la jeunesse</h3><p>Contribuer à faire vivre les rencontres sportives et les activités qui rassemblent les jeunes et les habitants.</p><p><a href="sport.html">Découvrir le sport</a></p></div></div></section>
+<section class="report-chapter"><p class="report-kicker">Une démarche collective</p><h2>La solidarité commence aussi par l'engagement de l'association</h2><figure class="report-figure report-figure--float" data-gallery><a href="assets/img/g-reunion.webp"><img src="assets/img/g-reunion.webp" loading="lazy" width="1050" height="1400" alt="Des membres de la communauté réunis pour échanger"></a><figcaption>Les membres se mobilisent collectivement autour des besoins du village.</figcaption></figure><p>Les adhérents de la diaspora participent déjà au financement des actions par leurs versements annuels. Cet effort collectif constitue un fonds de roulement et témoigne de la volonté de l'association de prendre sa part dans la réalisation des projets.</p><p>Nous souhaitons que les soutiens reçus soient utilisés au service des actions de l'association et que les donateurs puissent obtenir des informations sur les projets soutenus et l'utilisation des fonds.</p></section>
+</article></main>
+<footer class="foot"><div class="wrap foot__in"><img class="foot__logo" src="assets/img/logo-batau.png" alt="Logo AS.BA.CA" width="76" height="74"><p><strong>Association Batau Calequisse Ascendance</strong> (AS.BA.CA)<br>Commune de Batau, village de Calequisse, Guinée-Bissau</p>
+    <p class="foot__contact"><strong>Contact du président — Marcel Correa</strong><br><a href="mailto:marcelcorrea@outlook.fr">marcelcorrea@outlook.fr</a><br><a href="tel:+33699369797">06 99 36 97 97</a></p><nav aria-label="Pied de page"><a href="index.html">Qui sommes-nous</a><a href="ecole.html">L’école</a><a href="sante.html">L’eau et la santé</a><a href="sport.html">Le sport</a><a href="dons-en-action.html">Vos dons en action</a><a href="membres.html">Membres &amp; élus</a><a href="don.html">Faire un don</a></nav></div></footer>
+<dialog class="lightbox" id="lightbox" aria-label="Agrandissement de la photo"><img alt=""><button class="lb__btn lb__prev" type="button" aria-label="Photo précédente">‹</button><button class="lb__btn lb__next" type="button" aria-label="Photo suivante">›</button><button class="lb__btn lb__close" type="button" aria-label="Fermer">×</button></dialog><script src="assets/donnees.js"></script><script src="assets/projets.js"></script><script src="assets/site.js"></script></body></html>

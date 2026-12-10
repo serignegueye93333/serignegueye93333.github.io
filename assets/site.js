@@ -1,7 +1,7 @@
 /* Batau : réglages et petits comportements. Aucune dépendance. */
 
 /* Adresse de contact.
-   Laissez vide pour masquer les boutons d'envoi de message (parrainage, adhésion).
+   Laissez vide pour masquer les boutons d'envoi de message (adhésion).
    Renseignez par exemple : "contact@exemple.org" pour les afficher. */
 const CONTACT_EMAIL = "";
 
@@ -101,6 +101,15 @@ const CONTACT_EMAIL = "";
     });
     refreshAmount();
   }
+  /* Sous-menu « Nos actions » */
+  document.querySelectorAll(".sub").forEach(function (sub) {
+    var b = sub.querySelector(".sub__btn");
+    function set(open) { sub.classList.toggle("is-open", open); b.setAttribute("aria-expanded", String(open)); }
+    b.addEventListener("click", function () { set(!sub.classList.contains("is-open")); });
+    document.addEventListener("click", function (e) { if (!sub.contains(e.target)) set(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  });
+
   /* Menu mobile accessible */
   var menuButton = document.querySelector(".menu-toggle");
   var mainNav = document.querySelector(".tabs");

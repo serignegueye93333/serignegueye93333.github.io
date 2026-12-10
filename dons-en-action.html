@@ -1,16 +1,33 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b0b0c">
-<title>Vos dons en action | Batau Calequisse Ascendance</title><meta name="description" content="Le bilan des actions de l’association Batau : ce qui a été fait, avec quel argent, et où on en est."><meta property="og:image" content="assets/banner.png">
-<link rel="icon" href="assets/img/logo-red.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add("js")</script><link rel="stylesheet" href="css/style.css"></head><body><div id="pg"></div>
-<header class="nav"><div class="w"><a class="brand" href="index.html"><img src="assets/img/logo-red.png" alt="Logo Batau"><span>Batau Calequisse</span></a>
-<button class="burger" aria-expanded="false">Menu</button><nav aria-label="Navigation principale"><ul><li><a href="qui-sommes-nous.html">Qui sommes-nous</a></li><li class="dd"><a href="actions.html">Nos actions</a><ul class="sub"><li><a href="ecole.html">L’école</a></li><li><a href="sante.html">L’eau et la santé</a></li><li><a href="sport.html">Le sport</a></li></ul></li><li><a href="dons-en-action.html" aria-current="page">Vos dons en action</a></li><li><a href="membres.html">Membres &amp; élus</a></li><li class="cta"><a href="don.html">Faire un don</a></li></ul></nav></div></header>
-<main><section class="hero sm"><div class="bg"><img src="assets/img/e1.jpg" alt="" style="object-position:50% 62%"></div><div class="w"><hr class="rule"><h1>Vos dons en action</h1><p class="sb">Ce que nous avons fait avec votre argent : où on en est, projet par projet.</p></div></section>
-
-<section class="s glow"><div class="w"><p class="lead rv">Les membres cotisent chaque année et des donateurs nous soutiennent. Vous avez le droit de savoir où va chaque euro : voici ce qui est fait, en cours ou à venir.</p>
-<div class="sum rv"><div data-sum="termine"><strong data-count="0">0</strong><span>actions terminées</span></div><div data-sum="encours"><strong data-count="0">0</strong><span>en cours</span></div><div data-sum="avenir"><strong data-count="0">0</strong><span>à venir</span></div></div><p class="small" data-maj style="margin-top:1.6rem"></p></div></section>
-<section class="s alt"><div class="w" id="actions-list"></div></section>
-<section class="s"><div class="w"><h2 class="rv">Notre engagement</h2><div class="c3 stg"><div><h3>Nous finançons d’abord</h3><p>Chaque adhérent de la diaspora effectue un versement annuel : nous sommes les premiers financeurs de nos projets.</p></div><div><h3>Nous publions les bilans</h3><p>Chaque action terminée est présentée ici, avec la date, le budget, le résultat et les photos.</p></div><div><h3>Nous vous montrons le chantier</h3><p>Des photos avant / après pour voir concrètement la différence.</p></div></div></div></section><section class="s alt glow"><div class="w quote rv"><hr class="rule"><p>Chaque don est utilisé pour Calequisse, puis publié dans « Vos dons en action ».</p><p style="margin-top:2.4rem"><a class="btn f" href="don.html">Faire un don</a> <a class="btn" href="dons-en-action.html">Voir nos bilans</a></p></div></section></main>
-<footer><div class="w"><div class="lock"><img src="assets/img/logo-red.png" alt="Logo Association Batau Calequisse Ascendance"><div><b>Association Batau</b><b>Calequisse Ascendance</b><small>AS.BA.CA, Guinée-Bissau</small></div></div><span>Commune de Batau, Calequisse, Guinée-Bissau<br>bassdu28@gmail.com</span><span class="small"><a href="dons-en-action.html">Vos dons en action</a> &nbsp; <a href="don.html">Faire un don</a></span></div></footer>
-<script src="js/data.js"></script><script src="js/dons.js"></script><script src="js/main.js"></script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vos dons en action, Batau</title>
+<meta name="description" content="Ce que l’association Batau a réalisé à Calequisse avec les dons et les cotisations.">
+<meta name="theme-color" content="#0d0e10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vos dons en action, Batau">
+<meta property="og:description" content="Ce que l’association Batau a réalisé à Calequisse avec les dons et les cotisations.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top"><div class="wrap top__in">
+  <a class="brand" href="index.html" aria-label="Batau Calequisse, accueil"><img src="assets/img/logo-batau.png" alt="Logo AS.BA.CA"><span class="brand__name">Batau Calequisse</span></a>
+  <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navigation-principale"><span></span><span></span><span></span></button>
+  <nav class="tabs" id="navigation-principale" aria-label="Navigation principale"><a href="index.html">Qui sommes-nous</a><div class="sub"><button type="button" class="sub__btn" aria-expanded="false">Nos actions <span aria-hidden="true">▾</span></button><div class="sub__list"><a href="ecole.html">L’école</a><a href="sante.html">L’eau et la santé</a><a href="sport.html">Le sport</a></div></div><a href="dons-en-action.html" aria-current="page">Vos dons en action</a><a href="membres.html">Membres &amp; élus</a><a class="tabs__cta" href="don.html">Faire un don</a></nav>
+</div></header>
+<main id="contenu">
+<section class="phero"><div class="phero__bg"><img src="assets/img/g-abri.webp" alt="Un rassemblement sous un abri en tôle"></div><div class="wrap phero__in"><h1 class="h-display phero__title">Vos dons en action</h1><p class="lead phero__lead">Dons et cotisations : voici ce qui a été fait, avec quel argent et où nous en sommes.</p></div></section>
+<div class="report wrap" data-actions><noscript>Activez JavaScript pour afficher les actions.</noscript></div>
+</main>
+<footer class="foot"><div class="wrap foot__in"><img class="foot__logo" src="assets/img/logo-batau.png" alt="Logo AS.BA.CA" width="76" height="74"><p><strong>Association Batau Calequisse Ascendance</strong> (AS.BA.CA)<br>Commune de Batau, village de Calequisse, Guinée-Bissau</p>
+    <p class="foot__contact"><strong>Contact du président — Marcel Correa</strong><br><a href="mailto:marcelcorrea@outlook.fr">marcelcorrea@outlook.fr</a><br><a href="tel:+33699369797">06 99 36 97 97</a></p><nav aria-label="Pied de page"><a href="index.html">Qui sommes-nous</a><a href="ecole.html">L’école</a><a href="sante.html">L’eau et la santé</a><a href="sport.html">Le sport</a><a href="dons-en-action.html">Vos dons en action</a><a href="membres.html">Membres &amp; élus</a><a href="don.html">Faire un don</a></nav></div></footer>
+<dialog class="lightbox" id="lightbox" aria-label="Agrandissement de la photo"><img alt=""><button class="lb__btn lb__prev" type="button" aria-label="Photo précédente">‹</button><button class="lb__btn lb__next" type="button" aria-label="Photo suivante">›</button><button class="lb__btn lb__close" type="button" aria-label="Fermer">×</button></dialog>
+<script src="assets/donnees.js"></script><script src="assets/projets.js"></script><script src="assets/site.js"></script>
+</body></html>
