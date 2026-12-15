@@ -1151,3 +1151,10 @@ dd { margin: 0; color: var(--text); font-weight: 600; }
 .fiche dd { margin: 4px 0 0; }
 .fiche-note { color: var(--muted); font-size: .95rem; margin-top: 18px; }
 .suivi a { color: inherit; text-underline-offset: 3px; }
+
+/* Boutons « Faire un don » : texte blanc partout */
+a.btn, .report a.btn, .suivi a.btn, html[data-theme="light"] a.btn:not(.btn--ghost) { color: #fff; }
+.tabs .tabs__cta, html[data-theme="light"] .tabs .tabs__cta { background: var(--red); color: #fff; }
+.tabs .tabs__cta:hover, html[data-theme="light"] .tabs .tabs__cta:hover { background: var(--red-deep); color: #fff; }
+/* Espace entre les chiffres et le bouton */
+.report-statline + p { margin-top: clamp(36px, 6vw, 56px); }
