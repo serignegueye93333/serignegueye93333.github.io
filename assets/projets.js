@@ -20,16 +20,19 @@
 
   var list = document.querySelector("[data-actions]");
   if (list) {
-    var img = function (src, label) {
-      return '<figure>' + (src ? '<img src="' + src + '" alt="' + label + '" loading="lazy">' : '<div class="action__vide">Photo à ajouter</div>') + '<figcaption>' + label + '</figcaption></figure>';
+    var fig = function (p, w) {
+      return '<figure class="report-figure report-figure--' + (w || "wide") + '" data-gallery><a href="' + p.src + '"><img src="' + p.src + '" loading="lazy" alt="' + p.alt + '"></a><figcaption>' + p.legende + '</figcaption></figure>';
     };
     list.innerHTML = D.actions.map(function (a) {
-      var photos = a.photo && !a.apres ? img(a.photo, "En images") : img(a.avant, "Avant") + img(a.apres, "Après");
-      return '<article class="action"><p class="action__statut">' + a.statut + '</p><h2>' + a.titre + '</h2><p>' + a.fait + '</p>' +
-        '<div class="action__photos">' + photos + '</div><dl>' +
-        [["Quand", txt(a.quand)], ["Somme récoltée", num(a.recolte) ? eur(a.recolte) : "À compléter"], ["Campagne", txt(a.campagne)], ["Utilisation de l\u2019argent", txt(a.usage)], ["Résultat", txt(a.resultat)]]
-          .filter(function (r) { return r[1] !== "À compléter"; })
-          .map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") + '</dl>' + (a.quand && a.usage ? "" : '<p>Le détail (date, budget, résultat) sera publié prochainement.</p>') + '</article>';
+      var etat = { "Terminé": "Action réalisée", "En cours": "Action en cours", "À venir": "Action à venir" }[a.statut] || a.statut;
+      var avap = (a.avant || a.apres) ? '<div class="report-gallery-pair">' +
+        [["Avant", a.avant], ["Après", a.apres]].filter(function (x) { return x[1]; }).map(function (x) { return fig({ src: x[1], alt: x[0], legende: x[0] }, "wide"); }).join("") + '</div>' : "";
+      var rows = [["Quand", a.quand], ["Somme récoltée", num(a.recolte) ? eur(a.recolte) : null], ["Campagne", a.campagne], ["À quoi l’argent a servi", a.usage], ["Résultat", a.resultat]]
+        .filter(function (r) { return r[1]; });
+      var fiche = rows.length ? '<dl class="fiche">' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join("") + '</dl>' : "";
+      var note = rows.length < 5 ? '<p class="fiche-note">Les informations manquantes (date, budget, utilisation des fonds, résultat) seront publiées ici dès que nous les aurons réunies.</p>' : "";
+      return '<section class="report-chapter"><p class="report-kicker">' + etat + '</p><h2>' + a.titre + '</h2>' +
+        a.texte.map(function (t) { return '<p>' + t + '</p>'; }).join("") + avap + (a.photos || []).map(function (p) { return fig(p); }).join("") + fiche + note + '</section>';
     }).join("");
   }
 

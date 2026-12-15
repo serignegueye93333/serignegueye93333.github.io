@@ -26,15 +26,21 @@ window.BATAU = {
     { somme: 10, achat: null }, { somme: 20, achat: null }, { somme: 50, achat: null }, { somme: 100, achat: null }
   ],
 
-  /* Photos : chemin du fichier, ex. "assets/img/toit-apres.webp". Textes : null = "À compléter". */
+  /* Photos : chemin du fichier, ex. "assets/img/toit-apres.webp". Textes : laisser null tant que l'on ne sait pas.
+     Pour un avant/après, remplir avant et apres. */
   actions: [
-    { titre: "Tournoi de football Batau FC", statut: "Terminé",
-      fait: "Un tournoi en hommage à Marcelo Co, avec des équipes de filles et de garçons.",
+    { titre: "Le tournoi de football Batau FC", statut: "Terminé",
+      texte: ["Le tournoi organisé sous la bannière de Batau FC a réuni des équipes de filles et de garçons, en hommage à Marcelo Co.",
+              "Les familles, les anciens et les enfants se sont rassemblés autour des matchs : une journée pensée pour les jeunes et pour tout le village."],
       quand: null, recolte: null, campagne: null, usage: null, resultat: null,
-      avant: null, apres: null, photo: "assets/img/g-bleus.webp" },
-    { titre: "Produits d'hygiène pour le village", statut: "Terminé",
-      fait: "Des produits d'hygiène et d'entretien réunis pour être distribués.",
+      photos: [ { src: "assets/img/g-bleus.webp", alt: "Équipe en bleu ciel alignée avant le match", legende: "Les équipes se présentent avant les rencontres." },
+                { src: "assets/img/tournoi-match.webp", alt: "Public rassemblé autour du terrain pendant le tournoi", legende: "Tout le village autour du terrain." },
+                { src: "assets/img/tournoi-ceremonie.webp", alt: "Habitants installés sous un abri pendant la cérémonie", legende: "Un moment de rassemblement pendant la journée." } ] },
+    { titre: "Les produits d’hygiène pour le village", statut: "Terminé",
+      texte: ["Des produits d’hygiène et d’entretien ont été réunis pour être distribués aux familles de Calequisse.",
+              "Cette action répond à des besoins immédiats et renforce l’entraide entre les habitants."],
       quand: null, recolte: null, campagne: null, usage: null, resultat: null,
-      avant: null, apres: null, photo: "assets/img/g-dons.webp" }
+      photos: [ { src: "assets/img/g-dons.webp", alt: "Produits d’hygiène et d’entretien rassemblés", legende: "Les produits réunis avant leur partage." },
+                { src: "assets/img/g-reunion.webp", alt: "Habitantes réunies pour échanger sur les besoins", legende: "Se réunir, échanger sur les besoins et organiser les réponses." } ] }
   ]
 };
